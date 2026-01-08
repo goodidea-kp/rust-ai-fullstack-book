@@ -1,0 +1,25 @@
+{
+  "name": "RUST Bank Account Manager",
+  "short_name": "RUST Bank",
+  "description": "Manage your bank accounts securely.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b5fff",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/mask-icon.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
+

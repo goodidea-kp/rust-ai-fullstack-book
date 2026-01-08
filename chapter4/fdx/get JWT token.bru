@@ -1,0 +1,50 @@
+meta {
+  name: get JWT token
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8081/realms/fdx-realm/protocol/openid-connect/token
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+body:form-urlencoded {
+  grant_type: password
+  client_id: fdx-client
+  username: testuser
+  password: password
+  scope: openid fdx:accountbasic:read fdx:accountdetailed:read
+}
+
+vars:post-response {
+  jwt: res.body.access_token
+}
+
+script:post-response {
+  // Get the id_token from response or environment
+  let idToken = res.body.id_token;  // adjust path if needed
+  
+  // Decode payload
+  
+  let base64Payload = idToken.split('.')[1];
+  let jsonPayload = JSON.parse(Buffer.from(base64Payload, 'base64').toString());
+  
+  // Extract 'sub'
+  let subject = jsonPayload.sub;
+  
+  // Save to environment variable
+  bru.setVar("sub", subject);
+  
+  console.log("Extracted sub:", subject);
+}
+
+settings {
+  encodeUrl: false
+  timeout: 0
+}

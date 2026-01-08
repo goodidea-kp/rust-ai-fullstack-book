@@ -1,0 +1,17 @@
+# Trunk configuration for frontend dev server and proxy
+
+[build]
+target = "index.html"
+# Enable hashed filenames for long-term caching and correct cache busting
+filehash = true
+# Serve assets from the site root (adjust if hosting under a subpath)
+public_url = "/"
+
+[[proxy]]
+backend = "http://localhost:3000"
+rewrite = "/fdx/v6"
+
+# Production optimizations
+[release]
+# Use Binaryen's wasm-opt to minimize WASM size for release builds
+wasm_opt = ["-Os"]

@@ -1,0 +1,123 @@
+/* Basic AppShell tweaks and shared component styles */
+.navbar.is-primary .navbar-item.is-active {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+}
+.navbar .buttons .button.is-light {
+  font-weight: 600;
+}
+.section {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+/* Hide skip link if not required by user story */
+.skip-link {
+  display: none !important;
+}
+
+/* Profile modal avatar */
+.avatar-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #1f2937;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Theming via CSS variables */
+:root {
+  --bg: #ffffff;
+  --text: #1f2937; /* slate-800 */
+  --card-bg: #ffffff;
+  --card-border: #e5e7eb; /* gray-200 */
+  --link: #3273dc; /* bulma link */
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a; /* slate-900 */
+  --text: #e5e7eb; /* gray-200 */
+  --card-bg: #111827; /* gray-900 */
+  --card-border: #374151; /* gray-700 */
+  --link: #93c5fd; /* light blue */
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--link); }
+
+.card,
+.message,
+.modal-card,
+.table {
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.message .message-body {
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.table td,
+.table th {
+  border-color: var(--card-border);
+}
+
+/* Navbar dark override to avoid low contrast with Bulma primary color */
+[data-theme="dark"] .navbar.is-primary {
+  background-color: #1f2937; /* slate-800 */
+}
+[data-theme="dark"] .navbar.is-primary .navbar-item,
+[data-theme="dark"] .navbar.is-primary .navbar-link,
+[data-theme="dark"] .navbar.is-primary .navbar-brand .navbar-item {
+  color: #e5e7eb;
+}
+
+/* Avatar adapts in dark mode */
+[data-theme="dark"] .avatar-circle {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+}
+
+/* Simple toast container for ephemeral notifications */
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 9999;
+  max-width: 90vw;
+}
+@media (min-width: 769px) {
+  .toast { max-width: 30rem; }
+}
+
+/* Accordion theming (bulma-accordion) */
+.accordion,
+.accordion .accordion-header,
+.accordion .accordion-header button,
+.accordion .accordion-body,
+.accordion .accordion-content {
+  background-color: var(--card-bg);
+  color: var(--text);
+}
+
+.accordion .accordion-header,
+.accordion .accordion-content,
+.accordion .accordion-body {
+  border-color: var(--card-border);
+}
+
+.accordion .accordion-header button {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+}

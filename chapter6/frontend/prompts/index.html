@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover"
+    />
+    <title>RUST Bank Account Manager</title>
+    <base href="/" />
+    <!-- Bulma CSS (latest) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@latest/css/bulma.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+    />
+    <link data-trunk rel="css" href="styles.css" />
+    <link data-trunk rel="copy-dir" href="assets" />
+    <link data-trunk rel="copy-file" href="manifest.webmanifest" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/rust-logo-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/rust-logo-32x32.png" />
+    <link rel="shortcut icon" href="/assets/rust-logo-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/rust-logo-512x512.png" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Brand / Theming -->
+    <meta name="theme-color" content="#1f2937" />
+
+    <!-- Social sharing -->
+    <meta property="og:title" content="RUST Bank Account Manager" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/rust-logo-512x512.png" />
+    <meta property="og:image:alt" content="RUST Bank logo" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <div id="root"></div>
+    <!-- Trunk will build the Rust crate to WASM and inject the loader -->
+    <link data-trunk rel="rust" data-bin="frontend" />
+  </body>
+</html>

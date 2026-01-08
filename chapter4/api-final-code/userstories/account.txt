@@ -1,0 +1,218 @@
+
+pub struct Account {
+    /// The entity type of this Account
+    #[serde(rename = "accountCategory")]
+    #[validate(nested)]
+    pub account_category: models::AccountCategory,
+
+    /// Long-term persistent identity of the account, though not an account number. This identity must be unique to the owning institution
+    #[serde(rename = "accountId")]
+    #[validate(length(max = 256), custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_id: Option<String>,
+
+    #[serde(rename = "error")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<models::Error1>,
+
+    /// Account type
+    /// Note: inline enums are not fully supported by openapi-generator
+    #[serde(rename = "accountType")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_type: Option<String>,
+
+    /// Full account number for the end user for this account at the owning institution. If not masked this is sensitive data which should only be exchanged if encrypted. Deprecated with FDX v6.4, instead return through the `getAccountPaymentNetworks` operation as either `identifier` of `TOKENIZED_ACCOUNT_NUMBER` or as encrypted payload with `identifier` of `ACCOUNT_NUMBER`
+    #[serde(rename = "accountNumber")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_number: Option<String>,
+
+    /// Account display number for the end user's handle at the owning institution. This is to be displayed by the Interface Provider
+    #[serde(rename = "accountNumberDisplay")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_number_display: Option<String>,
+
+    /// Unique ID of the marketed product for this account
+    #[serde(rename = "productId")]
+    #[validate(length(max = 256), custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub product_id: Option<String>,
+
+    /// Marketed product name for this account. Used in UIs to assist in account selection
+    #[serde(rename = "productName")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub product_name: Option<String>,
+
+    /// Name given by the user. Used in UIs to assist in account selection
+    #[serde(rename = "nickname")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub nickname: Option<String>,
+
+    /// Account status. Suggested values are: OPEN, CLOSED, PENDINGOPEN, PENDINGCLOSE, PAID, DELINQUENT, NEGATIVECURRENTBALANCE, RESTRICTED
+    #[serde(rename = "status")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub status: Option<models::AccountStatus>,
+
+    /// Description of account
+    #[serde(rename = "description")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+
+    /// Assumed retirement date. As of date amount is payable
+    #[serde(rename = "accountOpenDate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_open_date: Option<chrono::naive::NaiveDate>,
+
+    /// Account closing date
+    #[serde(rename = "accountCloseDate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub account_close_date: Option<chrono::naive::NaiveDate>,
+
+    /// Account currency
+    #[serde(rename = "currency")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub currency: Option<models::Currency>,
+
+    /// Array of Financial institution-specific attributes
+    #[serde(rename = "fiAttributes")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fi_attributes: Option<Vec<models::FiAttributeEntity>>,
+
+    /// Long-term persistent identity of the parent account. This is used to group accounts
+    #[serde(rename = "parentAccountId")]
+    #[validate(length(max = 256), custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parent_account_id: Option<String>,
+
+    /// The name of the line of business of this account, when type is OTHER
+    #[serde(rename = "lineOfBusiness")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line_of_business: Option<String>,
+
+    /// The enumerated line of business of this account, one of COMMERCIAL, CONSUMER, SMALL_BUSINESS, OTHER. For type OTHER, add your other line of business name in property `lineOfBusiness`
+    #[serde(rename = "lineOfBusinessType")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line_of_business_type: Option<models::LineOfBusinessType>,
+
+    /// The routing transit number (RTN) associated with the account number at the owning institution. FDX v6.3 adds separate bankInstitutionId and bankTransitId properties and deprecates the prior approach to use this field for concatenated Canadian institution IDs. Deprecated with FDX v6.4, instead return through the `getAccountPaymentNetworks` operation as `bankId` for U.S. institutions or `bankInstitutionId` and `bankTransitId` for Canadian institutions
+    #[serde(rename = "routingTransitNumber")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub routing_transit_number: Option<String>,
+
+    /// ASSET (positive transaction amount increases balance), LIABILITY (positive transaction amount decreases balance)
+    #[serde(rename = "balanceType")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub balance_type: Option<models::BalanceType>,
+
+    /// Contact information associated with this account. Deprecated in release V6.3.1 and will be removed in next major release. Provider should return contact in the getAccountContact operation
+    #[serde(rename = "contact")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub contact: Option<models::AccountContact>,
+
+    /// Interest Rate of Account Deprecated with v6.4 in favor of specific named rates on Account subtypes
+    #[serde(rename = "interestRate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interest_rate: Option<f64>,
+
+    /// FIXED or VARIABLE Deprecated with v6.4 in favor of specific named rates on Account subtypes
+    #[serde(rename = "interestRateType")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interest_rate_type: Option<models::InterestRateType>,
+
+    /// ISO 8601 date-time in format 'YYYY-MM-DDThh:mm:ss.nnn[Z|[+|-]hh:mm]' according to [IETF RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339.html#section-5.6)
+    #[serde(rename = "interestRateAsOf")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interest_rate_as_of: Option<chrono::DateTime<chrono::Utc>>,
+
+    /// Previous Interest Rate of Account Deprecated with v6.4 in favor of specific named rates on Account subtypes
+    #[serde(rename = "priorInterestRate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub prior_interest_rate: Option<f64>,
+
+    /// Variable rate index name such as EONIA, EURIBOR, EURREPO, FEFUND, LIBOR, PRIME, SOFR, SONIA, etc. Deprecated with v6.4 in favor of specific named rates on Account subtypes
+    #[serde(rename = "interestRateIndex")]
+    #[validate(custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub interest_rate_index: Option<String>,
+
+    /// Flag that indicates if there is an early penalty for withdrawal/payoff
+    #[serde(rename = "earlyPenaltyFlag")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub early_penalty_flag: Option<bool>,
+
+    /// Account is eligible for incoming transfers from accounts at the same institution
+    #[serde(rename = "transferIn")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_in: Option<bool>,
+
+    /// Account is eligible for outgoing transfers to accounts at the same institution
+    #[serde(rename = "transferOut")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transfer_out: Option<bool>,
+
+    /// Defines account's ability to participate in bill payments
+    #[serde(rename = "billPayStatus")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bill_pay_status: Option<models::AccountBillPayStatus>,
+
+    /// MICR Number
+    #[serde(rename = "micrNumber")]
+    #[validate(length(max = 64), custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub micr_number: Option<String>,
+
+    /// Date that last transaction occurred on account
+    #[serde(rename = "lastActivityDate")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub last_activity_date: Option<chrono::naive::NaiveDate>,
+
+    /// Long-term persistent identity of rewards program associated with this account
+    #[serde(rename = "rewardProgramId")]
+    #[validate(length(max = 256), custom(function = "check_xss_string"))]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reward_program_id: Option<String>,
+
+    /// Default is false. If present and true, a call to retrieve transactions will not return any further details about this account. This is an optimization that allows an FDX API server to return transactions and account details in a single call
+    #[serde(rename = "transactionsIncluded")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transactions_included: Option<bool>,
+
+    #[serde(rename = "domicile")]
+    #[validate(nested)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub domicile: Option<models::DomicileEntity>,
+
+    /// The Canadian 3-digit Institution (FID) associated with the account number, including leading zeros
+    #[serde(rename = "bankInstitutionId")]
+    #[validate(
+            regex(path = *RE_ACCOUNT_BANK_INSTITUTION_ID),
+          custom(function = "check_xss_string"),
+    )]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bank_institution_id: Option<String>,
+
+    /// The Canadian 5-digit Transit number associated with the account number, including leading zeros
+    #[serde(rename = "bankTransitId")]
+    #[validate(
+            regex(path = *RE_ACCOUNT_BANK_TRANSIT_ID),
+          custom(function = "check_xss_string"),
+    )]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bank_transit_id: Option<String>,
+}

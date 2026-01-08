@@ -1,0 +1,63 @@
+[package]
+name = "openapi"
+version = "6.4.0"
+authors = ["fdxsupport@financialdataexchange.org", "konstantin.pupkov@fromkos.com"]
+description = "Financial Data Exchange V6.4.0 Shared Components API"
+license = "FDX API License Agreement (11-13-2019)"
+edition = "2024"
+
+[features]
+default = ["server"]
+server = []
+conversion = [
+    "frunk",
+    "frunk_derives",
+    "frunk_core",
+    "frunk-enum-core",
+    "frunk-enum-derive",
+]
+# Optional integration tests that run external containers (Keycloak/Postgres).
+# Enable with: cargo test -p openapi --features integration-kc
+integration-kc = []
+
+[dependencies]
+ammonia = "4"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["multipart"] }
+axum-extra = { version = "0.12", features = ["cookie", "query"] }
+base64 = "0.22"
+bytes = "1"
+chrono = { version = "0.4", features = ["serde"] }
+frunk = { version = "0.4", optional = true }
+frunk-enum-core = { version = "0.3", optional = true }
+frunk-enum-derive = { version = "0.3", optional = true }
+frunk_core = { version = "0.4", optional = true }
+frunk_derives = { version = "0.4", optional = true }
+http = "1"
+lazy_static = "1"
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_html_form = "0.2"
+serde_json = { version = "1", features = ["raw_value"] }
+tokio = { version = "1", default-features = false, features = [
+    "signal",
+    "rt-multi-thread",
+] }
+tracing = { version = "0.1", features = ["attributes"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+validator = { version = "0.20", features = ["derive"] }
+dotenvy = "0.15"
+refinery = { version = "0.9.0", default-features = false, features = ["postgres"] }
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "macros", "chrono", "uuid"] }
+postgres = "0.19"
+tower-http = { version = "0.6.6", features = ["cors", "fs"] }
+jsonwebtoken = { version = "10.2.0", default-features = false, features = ["rust_crypto"] }
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+
+[dev-dependencies]
+tracing-subscriber = "0.3"
+testcontainers = { version = "0.26.0", features = ["blocking"] }
+testcontainers-modules = { version = "0.14.0", features = ["postgres", "blocking"] }
+tokio-postgres = "0.7"
+tower = "0.5.2"

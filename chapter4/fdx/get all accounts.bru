@@ -1,0 +1,28 @@
+meta {
+  name: get all accounts
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:3000/fdx/v6/accounts
+  body: none
+  auth: bearer
+}
+
+headers {
+  x-fapi-interaction-id: {{uuid}}
+}
+
+auth:bearer {
+  token: {{jwt}}
+}
+
+script:pre-request {
+  bru.setVar('uuid', require("uuid").v4());
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

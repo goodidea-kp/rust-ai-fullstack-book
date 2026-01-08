@@ -1,0 +1,27 @@
+{
+  "exp": 1761500581,
+  "iat": 1761496981,
+  "jti": "onrtro:d002a44c-65b5-0714-3061-27d07ee7a3d7",
+  "iss": "http://localhost:8081/realms/fdx-realm",
+  "sub": "6d1d8911-9c61-4765-84e0-86d894f59921",
+  "typ": "Bearer",
+  "azp": "fdx-client",
+  "sid": "6e475818-a8e5-e83d-ad35-0afa7a402dc8",
+  "realm_access": {
+    "roles": [
+      "fdx:transactions:read",
+      "fdx:accountbasic:read",
+      "fdx:accountdetailed:read"
+    ]
+  },
+  "scope": "openid basic roles full_name fdx:accountdetailed:read fdx:accountbasic:read",
+  "fdx_permissions": [
+    "fdx:transactions:read",
+    "fdx:accountbasic:read",
+    "fdx:accountdetailed:read",
+    "fdx:transactions:read",
+    "fdx:accountbasic:read",
+    "fdx:accountdetailed:read"
+  ],
+  "name": "John Dow"
+}
