@@ -1,11 +1,65 @@
 Copyright © 2026 Konstantin Pupkov
+All rights reserved.
 
-This repository is provided for educational purposes only.
+This repository contains source code accompanying the book
+“Rust AI Pair Programming” (the “Book”).
 
-You are NOT allowed to:
-- redistribute
-- resell
-- publish as your own work
-- use in paid courses or products
+────────────────────────────────────────────────────────────
+PERMITTED USE
+────────────────────────────────────────────────────────────
 
-Personal, non-commercial use only.
+You are granted a limited, non-exclusive, non-transferable,
+revocable license to:
+
+• View and study the source code for personal, educational purposes
+• Run the code locally for learning and experimentation
+• Modify the code for your own private study
+
+────────────────────────────────────────────────────────────
+PROHIBITED USE
+────────────────────────────────────────────────────────────
+
+You may NOT, under any circumstances:
+
+• Redistribute this code, in whole or in part
+• Publish this code publicly (GitHub, GitLab, Bitbucket, Gists, etc.)
+• Include this code in any paid or unpaid course, workshop, or training
+• Use this code in commercial products or services
+• Use this code internally within a company or organization
+• Share this code with colleagues, teams, or students
+• Create derivative works intended for distribution
+• Upload this code to AI systems, datasets, or model training pipelines
+• Circumvent access controls or licensing mechanisms
+
+────────────────────────────────────────────────────────────
+COMMERCIAL AVAILABILITY
+────────────────────────────────────────────────────────────
+
+The complete and authoritative source code (Chapters 1–7)
+is available exclusively through official purchase channels.
+
+Any copy obtained outside these channels is unauthorized.
+
+────────────────────────────────────────────────────────────
+NO OPEN SOURCE GRANT
+────────────────────────────────────────────────────────────
+
+This software is NOT licensed under any open-source license.
+No rights are granted beyond those explicitly stated here.
+
+────────────────────────────────────────────────────────────
+NO WARRANTY
+────────────────────────────────────────────────────────────
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+NONINFRINGEMENT.
+
+────────────────────────────────────────────────────────────
+ENFORCEMENT
+────────────────────────────────────────────────────────────
+
+Unauthorized use, distribution, or reproduction of this material
+may result in civil liability and statutory damages under
+applicable copyright law.
